@@ -1,0 +1,25 @@
+/* Repaired controls retain source classes and semantic palette. */
+.veil, .drawer-veil { position: fixed; inset: 0; z-index: 120; background: color-mix(in oklch, var(--ink) 65%, transparent); backdrop-filter: blur(8px); display: flex; }
+.veil.top { align-items: flex-start; justify-content: center; padding: 110px 16px 24px; }
+.sheet { background: var(--bg-2); width: min(390px, 90vw); height: 100%; padding: 24px; overflow-y: auto; border-right: 1px solid var(--line-2); }
+.sheet-head, .cart-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.sheet-logo { width: 70px; height: auto; }
+.sheet-links { list-style: none; padding: 0; margin: 0; }
+.sheet-links a { display: block; padding: 10px 0; font-family: var(--display); font-size: 20px; }
+.palette { background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 22px; width: min(630px, 100%); max-height: calc(100dvh - 140px); overflow: auto; }
+.palette-input { display: flex; align-items: center; gap: 16px; padding: 18px; border-bottom: 1px solid var(--line); }
+.palette-input input { background: transparent; border: none; min-width: 0; flex: 1; outline: none; }
+.palette-label { padding: 0 18px; text-transform: uppercase; color: var(--muted); font-size: 12px; }
+.palette ul { list-style: none; padding: 0 8px 8px; margin: 0; }
+.palette li button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px; border-radius: 12px; }
+.palette li button:hover, .palette li button.on { background: var(--card-2); }
+.palette li img { width: 44px; height: 44px; object-fit: contain; background: var(--stage); border-radius: 8px; }
+.palette li span { flex: 1; min-width: 0; }
+.palette li strong { font-size: 14px; font-weight: 500; line-height: 1.25; display: block; }
+.palette li em { white-space: nowrap; font-size: 13px; font-style: normal; }
+.drawer-veil { justify-content: flex-end; }
+.cart-drawer { background: var(--bg-2); width: min(480px, 100%); height: 100%; padding: 28px; overflow-y: auto; border-left: 1px solid var(--line-2); }
+.cart-empty { padding: 40px 0; text-align: center; }
+.cart-empty .btn { min-height: 48px; align-items: center; justify-content: center; }
+.icon-btn { font-size: 26px; width: 40px; height: 40px; }
+@media (max-width: 640px) { .veil.top { padding-top: 80px; } .palette { max-height: calc(100dvh - 100px); } }

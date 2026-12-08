@@ -1,5 +1,6 @@
-# Xerecrazy storefront
-
-The current experience uses the Xerecrazy brand profile, retains the imported product catalogue and PC part data, presents a Three.js build scene, and connects the cart and configurator to server-validated quotes.
-
-The live catalogue and builder prices are indicative. Availability, physical compatibility, procurement lead time and final prices require confirmation from the Xerecrazy team.
+# Store restoration
+- [ ] Import and restore PC builder end to end, including desktop and touch controls.
+- [ ] Import and verify brands and promotions pages.
+- [ ] Restore homepage carousel controls, touch gestures, and keyboard navigation.
+- [ ] Implement complete product detail pages and cart actions (blocked: user will provide existing Shopify store later).
+- [ ] Verify requested flows and document any unavailable source features.
