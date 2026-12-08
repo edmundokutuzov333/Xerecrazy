@@ -8,6 +8,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./styles/import-repairs.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -154,3 +155,62 @@
     color: var(--color-foreground);
   }
 }
+
+/* site-import tokens: begin (generated; re-import replaces this block) */
+/* Imported clone roles use prefixed Tailwind utilities
+   (bg-site-import-primary, text-site-import-foreground, …); edit the
+   --site-import-* variables to restyle the clone. Unprefixed roles theme new UI. */
+:root {
+  --background: oklch(0.14574 0.00428 285.86);
+  --site-import-background: oklch(0.14574 0.00428 285.86);
+  --foreground: oklch(0.96304 0.0053 106.5);
+  --site-import-foreground: oklch(0.96304 0.0053 106.5);
+  --primary: oklch(0.93751 0.21121 121.8);
+  --site-import-primary: oklch(0.93751 0.21121 121.8);
+  --primary-foreground: oklch(0.145 0 0);
+  --site-import-primary-foreground: oklch(0.145 0 0);
+  --accent: oklch(0.47901 0.11241 59.93);
+  --site-import-accent: oklch(0.47901 0.11241 59.93);
+  --border: oklch(1 0 0 / 0.07);
+  --site-import-border: oklch(1 0 0 / 0.07);
+  --muted-foreground: oklch(0.63933 0.01181 286.06);
+  --site-import-muted-foreground: oklch(0.63933 0.01181 286.06);
+  --card: oklch(1 0 0 / 0.13);
+  --site-import-card: oklch(1 0 0 / 0.13);
+  --muted: oklch(0.9417 0.00666 106.53);
+  --site-import-muted: oklch(0.9417 0.00666 106.53);
+}
+/* Design tokens captured from the imported site, registered as Tailwind
+   utilities (bg-<name>, text-<name>, font-<name>). var() values live in
+   the imported stylesheet's :root. */
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-site-import-background: var(--site-import-background);
+  --color-site-import-foreground: var(--site-import-foreground);
+  --color-site-import-primary: var(--site-import-primary);
+  --color-site-import-primary-foreground: var(--site-import-primary-foreground);
+  --color-site-import-accent: var(--site-import-accent);
+  --color-site-import-border: var(--site-import-border);
+  --color-site-import-muted-foreground: var(--site-import-muted-foreground);
+  --color-site-import-card: var(--site-import-card);
+  --color-site-import-muted: var(--site-import-muted);
+  --color-accent-ink: var(--accent-ink);
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --font-body: var(--body);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --font-display: var(--display);
+  --color-glass: var(--glass);
+  --color-ink: var(--ink);
+  --color-lime: var(--lime);
+  --color-lime-2: var(--lime-2);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-muted: var(--muted);
+  --color-sale: var(--sale);
+  --color-stage: var(--stage);
+  --color-supplier: var(--supplier);
+  --color-text: var(--text);
+}
+/* site-import tokens: end */
