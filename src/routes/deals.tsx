@@ -1,10 +1,11 @@
 import type { CSSProperties } from "react";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
+import { importedProducts } from "@/lib/imported-products";
 import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/deals.css?raw";
 
 export const Route = createFileRoute("/deals")({
-  head: () => ({ meta: [{ title: "og.store · Gaming gear em Maputo" }] }),
+  head: () => ({ meta: [{"title": "Promoções · OG STORE"}, {"name": "description", "content": "Promoções e equipamento disponível na OG STORE em Maputo."}, {"property": "og:title", "content": "Promoções · OG STORE"}, {"property": "og:description", "content": "Promoções e equipamento disponível na OG STORE em Maputo."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   staticData: { importedDocument: { html: { "className": "lenis", "lang": "pt" }, body: {  } } },
   component: Index,
 });
@@ -57,10 +58,38 @@ function Index() {
 }
 
 function ImportedHeader() {
+  const [panel, setPanel] = useState<"menu" | "search" | "cart" | null>(null);
+  const [query, setQuery] = useState("");
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const panelRef = useRef<HTMLElement | null>(null);
+  const results = importedProducts.filter(product => product.title.toLocaleLowerCase().includes(query.toLocaleLowerCase())).slice(0, query ? 8 : 6);
+  const closePanel = () => { setPanel(null); triggerRef.current?.focus(); };
+  const openPanel = (next: "menu" | "search" | "cart", trigger: HTMLButtonElement) => { triggerRef.current = trigger; setPanel(next); };
+  useEffect(() => {
+    if (!panel) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const node = panelRef.current;
+    const first = node?.querySelector<HTMLElement>("input,button,a");
+    (first ?? node)?.focus();
+    const keyboard = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setPanel(null); triggerRef.current?.focus(); }
+      if (event.key === "Tab" && node) {
+        const focusable = Array.from(node.querySelectorAll<HTMLElement>("a[href],button,input"));
+        const first = focusable.at(0), last = focusable.at(-1);
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    };
+    document.addEventListener("keydown", keyboard);
+    return () => { document.body.style.overflow = previous; document.removeEventListener("keydown", keyboard); };
+  }, [panel]);
+
   return (
+    <>
     <header className="header" data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"solid\"],\"removed\":[],\"threshold\":648},\"mobile\":{\"added\":[\"solid\"],\"removed\":[],\"threshold\":633}}"}>
       <div className="header-bar">
-        <button className="circle only-phone" aria-label="Abrir menu">
+        <button className="circle only-phone" aria-label="Abrir menu" aria-expanded={panel === "menu"} onClick={e => openPanel("menu", e.currentTarget)}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4 7h16M4 12h16M4 17h10" />
           </svg>
@@ -69,17 +98,16 @@ function ImportedHeader() {
           <img className="logo" alt="OG STORE" width="320" height="286" src="/site-assets/893db211e07d6564.webp" />
         </a>
         <nav className="nav-pills only-desk">
-          <span className="nav-pill" style={{ width: "108px", transform: "translateX(643px)" }} data-site-import-responsive="9" />
           <a className="nav-link" href="/loja">Loja</a>
           <a className="nav-link" href="/d/pcs-gaming">PCs Gaming</a>
           <a className="nav-link" href="/d/componentes">Componentes</a>
           <a className="nav-link" href="/d/perifericos">Periféricos</a>
           <a className="nav-link" href="/monte-o-seu-pc">Monte o seu PC</a>
           <a className="nav-link" href="/marcas">Marcas</a>
-          <a className="nav-link active" aria-current="page" href="#">Promoções</a>
+          <a className="nav-link" href="/deals">Promoções</a>
         </nav>
         <div className="header-right">
-          <button className="circle" aria-label="Procurar (⌘K)">
+          <button className="circle" aria-label="Procurar (⌘K)" aria-expanded={panel === "search"} onClick={e => openPanel("search", e.currentTarget)}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="10.5" cy="10.5" r="6.5" />
               <path d="m20 20-4.8-4.8" />
@@ -92,7 +120,7 @@ function ImportedHeader() {
             </svg>
           </button>
           <span className="divider only-desk" />
-          <button className="circle lime" aria-label="Carrinho">
+          <button className="circle lime" aria-label="Carrinho" aria-expanded={panel === "cart"} onClick={e => openPanel("cart", e.currentTarget)}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4.5 8.5h15V18a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 18V8.5Z" />
               <path d="M8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5" />
@@ -101,6 +129,18 @@ function ImportedHeader() {
         </div>
       </div>
     </header>
+      {panel === "menu" && <div className="veil" onClick={closePanel}><aside className="sheet left" role="dialog" aria-modal="true" aria-label="Menu" ref={node => { panelRef.current = node; }} tabIndex={-1} onClick={e => e.stopPropagation()}>
+        <div className="sheet-head"><img className="logo sheet-logo" alt="OG STORE" src="/site-assets/893db211e07d6564.webp" width="320" height="286" /><button className="circle" aria-label="Fechar menu" onClick={closePanel}>×</button></div>
+        <ul className="sheet-links"><li><a href="/loja">Loja</a></li><li><a href="/d/pcs-gaming">PCs Gaming</a></li><li><a href="/d/componentes">Componentes</a></li><li><a href="/d/perifericos">Periféricos</a></li><li><a href="/monte-o-seu-pc">Monte o seu PC</a></li><li><a href="/marcas">Marcas</a></li><li><a href="/deals">Promoções</a></li><li><a href="/d/laptops">Laptops</a></li><li><a href="/d/kits-upgrade">Kits de upgrade</a></li><li><a href="/d/monitores">Monitores</a></li><li><a href="/d/cadeiras">Cadeiras</a></li><li><a href="/d/acessorios">Acessórios</a></li><li><a href="/d/ups">UPS para PC</a></li><li><a href="/contactos">Contactos</a></li></ul>
+      </aside></div>}
+      {panel === "search" && <div className="veil top" onClick={closePanel}><div className="palette" role="dialog" aria-modal="true" aria-label="Pesquisa" ref={node => { panelRef.current = node; }} tabIndex={-1} onClick={e => e.stopPropagation()}>
+        <label className="palette-input"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m20 20-4.8-4.8" /></svg><input aria-label="Procurar" placeholder="Procurar teclados, ratos, coolers…" value={query} onChange={e => setQuery(e.target.value)} /><button onClick={closePanel} aria-label="Fechar pesquisa"><kbd>Esc</kbd></button></label>
+        <p className="palette-label">{query ? "Produtos" : "Sugestões"}</p><ul>{results.map((product, index) => <li key={product.href}><button className={index === 0 ? "on" : ""} onClick={() => { window.location.assign(product.href); }}><img src={product.image} alt="" /><span><strong>{product.title}</strong></span><em>{product.price}</em></button></li>)}</ul>
+        {results.length === 0 && <p className="palette-label">Nenhum produto encontrado.</p>}
+      </div></div>}
+      {panel === "cart" && <div className="drawer-veil" onClick={closePanel}><aside className="cart-drawer" role="dialog" aria-modal="true" aria-label="Carrinho" ref={node => { panelRef.current = node; }} tabIndex={-1} onClick={e => e.stopPropagation()}><div className="cart-head"><h2>Carrinho</h2><button className="icon-btn" aria-label="Fechar carrinho" onClick={closePanel}>×</button></div><div className="cart-empty"><p>O carrinho está vazio.</p><a className="btn btn-neon" href="/loja">Ver a loja</a></div></aside></div>}
+
+    </>
   );
 }
 

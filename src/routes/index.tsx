@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import { carouselSlides } from "@/lib/carousel-data";
 import { importedProducts } from "@/lib/imported-products";
 import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/index.css?raw";
@@ -148,48 +150,71 @@ function ImportedHeader() {
 }
 
 function ImportedSectionRatoMarvoM803W() {
+  const [viewport, carousel] = useEmblaCarousel({ loop: true, duration: 30 });
+  const [selected, setSelected] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [interacting, setInteracting] = useState(false);
+  const slide = carouselSlides[selected] ?? carouselSlides[0];
+  useEffect(() => {
+    if (!carousel) return;
+    const sync = () => setSelected(carousel.selectedScrollSnap());
+    sync(); carousel.on("select", sync); carousel.on("reInit", sync);
+    return () => { carousel.off("select", sync); carousel.off("reInit", sync); };
+  }, [carousel]);
+  useEffect(() => {
+    if (!carousel || paused || interacting || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => { if (!document.hidden) carousel.scrollNext(); }, 6500);
+    return () => clearInterval(timer);
+  }, [carousel, paused, interacting]);
+  if (!slide) return null;
   return (
-    <section className="stage isolate overflow-hidden touch-pan-y [@media(width_<=_640px)]:aspect-[4/3] [@media(width_<=_640px)]:mt-[84px] [@media(width_<=_640px)]:mr-[12px] [@media(width_<=_640px)]:mb-0 [@media(width_<=_640px)]:ml-[12px]">
+    <section aria-label="Produtos em destaque" aria-roledescription="carrossel" tabIndex={0}
+      onMouseEnter={() => setInteracting(true)} onMouseLeave={() => setInteracting(false)}
+      onFocusCapture={() => setInteracting(true)} onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setInteracting(false); }}
+      onKeyDown={e => {
+        if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
+        e.preventDefault();
+        if (e.key === "ArrowRight") carousel?.scrollNext();
+        else if (e.key === "ArrowLeft") carousel?.scrollPrev();
+        else carousel?.scrollTo(e.key === "Home" ? 0 : carouselSlides.length - 1);
+      }} className="stage isolate overflow-hidden touch-pan-y [@media(width_<=_640px)]:aspect-[4/3] [@media(width_<=_640px)]:mt-[84px] [@media(width_<=_640px)]:mr-[12px] [@media(width_<=_640px)]:mb-0 [@media(width_<=_640px)]:ml-[12px]">
       <div className="stage-frame pointer-events-none absolute z-2 [@media(width_<=_640px)]:hidden" aria-hidden="true" />
       <div className="stage-glow inset-0 pointer-events-none absolute -z-1" aria-hidden="true" />
       <div className="side-label items-center text-[11px] font-bold gap-[16px] left-[clamp(28px,3.5vw,54px)] tracking-[0.32em] absolute top-1/2 whitespace-nowrap" aria-hidden="true"><span className="h-px w-[40px]" />OG STORE · MAPUTO<span className="h-px w-[40px]" /></div>
-      <div className="stage-word font-[family-name:var(--display)] font-bold left-0 tracking-[-0.06em] leading-[0.8] pointer-events-none absolute right-0 text-center uppercase whitespace-nowrap -z-1 [@media(width_<=_640px)]:hidden [opacity:1]" style={{ transform: "none" }} aria-hidden="true">Rato</div>
+      <div className="stage-word font-[family-name:var(--display)] font-bold left-0 tracking-[-0.06em] leading-[0.8] pointer-events-none absolute right-0 text-center uppercase whitespace-nowrap -z-1 [@media(width_<=_640px)]:hidden [opacity:1]" style={{ transform: "none" }} aria-hidden="true">{slide.word}</div>
+      <div className="carousel-viewport" ref={viewport}><div className="carousel-track">{carouselSlides.map((item, position) => <div className="carousel-slide" key={item.label} role="group" aria-roledescription="slide" aria-label={`${position + 1} de ${carouselSlides.length}: ${item.label}`} aria-hidden={position !== selected} inert={position !== selected}>
       <div className={"stage-in items-center [&]:grid h-full my-0 mx-auto max-w-[1400px] [@media(width_<=_1100px)]:text-left [@media(width_<=_640px)]:items-center"}>
         <div className="stage-copy [@media(width_<=_640px)]:min-w-0">
           <div>
-            <h1 className="font-[family-name:var(--display)] font-semibold tracking-tighter [text-shadow:rgba(0,0,0,0.4)_0px_10px_40px] [opacity:1]" style={{ transform: "none" }}>Rato — <br />Marvo M803W</h1>
+            <h2 className="carousel-title font-[family-name:var(--display)] font-semibold tracking-tighter [text-shadow:rgba(0,0,0,0.4)_0px_10px_40px] [opacity:1]" style={{ transform: "none" }}>{item.title.split("\n")[0]}<br />{item.title.split("\n")[1]}</h2>
             <p className="stage-price items-center flex font-[family-name:var(--display)] [@media(width_<=_640px)]:flex-wrap [opacity:1]" style={{ transform: "none" }}>
-              <strong className="tracking-[-0.03em]">1 800 MT</strong>
+              <strong className="tracking-[-0.03em]">{item.price}</strong>
               <span className="dash h-[2px] w-[50px] [@media(width_<=_640px)]:hidden" />
             </p>
           </div>
         </div>
         <div className="stage-product place-items-center relative [@media(width_<=_640px)]:min-h-0">
-          <img className="object-contain pointer-events-none [animation:6s_ease-in-out_0s_infinite_normal_none_running_float] [grid-area:1/1] [opacity:1]" style={{ filter: "blur(0px)", transform: "none" } as CSSProperties} alt="Marvo M803W-BK Wireless / Type C Gaming Mouse" draggable="false" src="/site-assets/90ae040ff3cd02b9.webp" />
+          <img className="object-contain pointer-events-none [animation:6s_ease-in-out_0s_infinite_normal_none_running_float] [grid-area:1/1] [opacity:1]" style={{ filter: "blur(0px)", transform: "none" } as CSSProperties} alt={item.label} draggable="false" src={item.image ?? undefined} />
         </div>
       </div>
-      <div className="stage-dots flex absolute z-3 [@media(width_<=_640px)]:right-[14px]">
-        <button className="on [transition:background_0.3s,transform_0.3s]" aria-label="Marvo M803W" />
-        <button className="[transition:background_0.3s,transform_0.3s]" aria-label="Ryzen 5 8400F Gaming" />
-        <button className="[transition:background_0.3s,transform_0.3s]" aria-label="Marvo Titan 65" />
-        <button className="[transition:background_0.3s,transform_0.3s]" aria-label="Marvo Pulz 70W" />
-        <button className="[transition:background_0.3s,transform_0.3s]" aria-label="Gamdias AURA GL360" />
-        <button className="[transition:background_0.3s,transform_0.3s]" aria-label="MSI MAG 32C6X" />
-      </div>
+      </div>)}</div></div>
+      <div className="stage-dots flex absolute z-3 [@media(width_<=_640px)]:right-[14px]">{carouselSlides.map((item, position) => <button key={item.label} className={selected === position ? "on" : ""} aria-label={item.label} aria-pressed={selected === position} onClick={() => carousel?.scrollTo(position)} />)}</div>
       <div className="stage-arrows flex-col gap-[14px] absolute right-[clamp(28px,4vw,64px)] top-1/2 z-3">
-        <button className="circle big" aria-label="Seguinte">
+        <button className="circle big" aria-label="Seguinte" onClick={() => carousel?.scrollNext()}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="m9 6 6 6-6 6" />
           </svg>
         </button>
-        <button className="circle big" aria-label="Anterior">
+        <button className="circle big" aria-label="Anterior" onClick={() => carousel?.scrollPrev()}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="m15 6-6 6 6 6" />
           </svg>
         </button>
       </div>
+      <span className="sr-only" aria-live={paused || interacting ? "polite" : "off"}>{slide.title}, {slide.price}, {selected + 1} de {carouselSlides.length}</span>
+      <button className="carousel-pause circle" aria-label={paused ? "Retomar carrossel" : "Pausar carrossel"} aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m8 5 11 7-11 7Z" /></svg> : <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z" /></svg>}</button>
       <div className={"stage-bottom items-center [&]:grid absolute z-3"}>
-        <a className="stage-cta items-center inline-flex font-bold justify-self-start uppercase" href="/produtos/marvo-m803w-bk"><span className={"circle big \x6futline"}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>Ver produto</a>
+        <a className="stage-cta items-center inline-flex font-bold justify-self-start uppercase" href={slide.href}><span className={"circle big \x6futline"}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>Ver produto</a>
         <a className="stage-scroll justify-self-center [animation:2s_ease-in-out_0s_infinite_normal_none_running_bob] [@media(width_<=_640px)]:hidden" aria-label="Descer" href="#explorar">
           <svg className="h-[34px] w-[34px]" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <path d="m6 7 6 6 6-6M6 13l6 6 6-6" />
@@ -197,7 +222,7 @@ function ImportedSectionRatoMarvoM803W() {
         </a>
         <div className="stage-progress items-center flex justify-self-end">
           <div className="bar h-[2px] overflow-hidden relative [@media(width_<=_640px)]:hidden">
-            <span className="bottom-0 left-0 top-0 w-[61.6461%]" />
+            <span className="bottom-0 left-0 top-0" style={{ width: `${(selected + 1) / carouselSlides.length * 100}%` }} />
           </div>
           <button className="circle" aria-label="Adicionar ao carrinho" disabled>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
