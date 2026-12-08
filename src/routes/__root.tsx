@@ -12,6 +12,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import refreshCss from "../styles/refresh.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -76,26 +77,20 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "OG STORE" },
       { name: "description", content: "Equipamento gaming em Maputo. PCs, componentes e periféricos." },
-      { name: "author", content: "Lovable" },
+      { name: "author", content: "OG STORE" },
       { property: "og:title", content: "OG STORE" },
       { property: "og:description", content: "Equipamento gaming em Maputo. PCs, componentes e periféricos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
+      { rel: "stylesheet", href: appCss },
+      { rel: "stylesheet", href: refreshCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -117,7 +112,7 @@ declare module "@tanstack/react-router" {
 function RootShell({ children }: { children: ReactNode }) {
   const importedDocument = useImportedMatches({ select: matches => matches.at(-1)?.staticData.importedDocument });
   return (
-    <html lang="en" {...importedDocument?.html}>
+    <html lang="pt-MZ" {...importedDocument?.html}>
       <head>
         <style href="site-import-inline" precedence="imported-inline">{"@layer imported-inline;"}</style>
         <HeadContent />
@@ -133,9 +128,65 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    const root = document.documentElement;
+    try {
+      const savedTheme = window.localStorage.getItem("og-store-theme");
+      if (savedTheme === "light" || savedTheme === "dark") root.dataset.theme = savedTheme;
+    } catch {
+      // Theme persistence is optional; the visual experience still works without storage.
+    }
+
+    const syncThemeControls = () => {
+      const isLight = root.dataset.theme !== "dark";
+      document.querySelectorAll<HTMLButtonElement>('[aria-label="Tema claro"], [aria-label="Tema escuro"]').forEach(button => {
+        button.setAttribute("aria-label", isLight ? "Tema escuro" : "Tema claro");
+        button.setAttribute("title", isLight ? "Mudar para tema escuro" : "Mudar para tema claro");
+      });
+    };
+    syncThemeControls();
+
+    const onClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const themeButton = target.closest<HTMLButtonElement>('[aria-label="Tema claro"], [aria-label="Tema escuro"]');
+      if (!themeButton) return;
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try {
+        window.localStorage.setItem("og-store-theme", root.dataset.theme);
+      } catch {
+        // Ignore storage restrictions in private browsing contexts.
+      }
+      syncThemeControls();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      const isSearchShortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
+      if (!isSearchShortcut) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+      const searchButton = document.querySelector<HTMLButtonElement>('[aria-label^="Procurar"]');
+      if (searchButton) {
+        event.preventDefault();
+        searchButton.click();
+      }
+    };
+    const onScroll = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      root.style.setProperty("--scroll-progress", String(scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0));
+    };
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKeyDown);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
   );
