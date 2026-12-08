@@ -1,24 +1,18 @@
-# OG Storefront
+# Xerecrazy Gaming Store
 
-Imported website: https://ogstore.co/
+A Xerecrazy storefront for gaming PCs, components and peripherals, serving Maputo and Matola with procurement routes from South Africa.
 
-This project was built with [Lovable](https://lovable.dev).
+## Store experience
 
-## Build with Lovable
+- React 19, TypeScript, TanStack Start, Tailwind CSS v4 and Three.js.
+- A procedural Three.js PC assembly that reveals components as a build is configured.
+- A WebGL1 Fluted Glass background adapted from Paper Shaders under Apache-2.0.
+- Existing product catalogue and PC-builder parts remain the store's source data.
+- Responsive inventory, categories, manufacturer index, cart and persistent navigation.
+- Server catalogue endpoint: GET /api/catalog.
+- Server quote endpoint: POST /api/quote. It validates catalogue references and builder part IDs, recalculates values on the server, and returns an official WhatsApp handoff link.
+- Quotes are indicative. The team confirms stock, physical compatibility, delivery and the final price before purchase.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ac58125e-03cd-4507-9373-f8961ead04a7).
+## Quality checks
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+The GitHub Actions workflow runs Bun installation, tests, lint and the production build on changes to main.

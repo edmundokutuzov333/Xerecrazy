@@ -1,4 +1,3 @@
-import { useMatches as useImportedMatches } from "@tanstack/react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -10,28 +9,17 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { BrandExperience } from "@/components/storefront";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
+    <div className="min-h-screen grid place-content-center px-5 text-center">
+      <strong className="font-black text-7xl text-[#93d8ff]">404</strong>
+      <h1 className="mt-4 text-2xl font-bold">Essa rota ainda não chegou.</h1>
+      <p className="mt-2 max-w-sm text-sm text-white/60">Volta ao início e encontra o teu próximo upgrade.</p>
+      <Link className="mt-6 inline-flex justify-center rounded border border-white/20 px-5 py-3 text-sm" to="/">Voltar ao Xerecrazy</Link>
     </div>
   );
 }
@@ -40,35 +28,16 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    reportLovableError(error, { boundary: "xerecrazy_root_error_component" });
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
-        </div>
+    <div className="min-h-screen grid place-content-center px-5 text-center">
+      <h1 className="text-2xl font-bold">A máquina perdeu o sinal.</h1>
+      <p className="mt-2 max-w-sm text-sm text-white/60">Tenta carregar novamente ou regressa ao início.</p>
+      <div className="mt-6 flex justify-center gap-3">
+        <button className="rounded bg-red-600 px-4 py-2 text-sm font-bold" onClick={() => { router.invalidate(); reset(); }}>Tentar novamente</button>
+        <a className="rounded border border-white/20 px-4 py-2 text-sm" href="/">Início</a>
       </div>
     </div>
   );
@@ -76,27 +45,20 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "OG STORE" },
-      { name: "description", content: "Equipamento gaming em Maputo. PCs, componentes e periféricos." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "OG STORE" },
-      { property: "og:description", content: "Equipamento gaming em Maputo. PCs, componentes e periféricos." },
+      { title: "Xerecrazy Gaming Store · Gaming solutions em Maputo" },
+      { name: "description", content: "PCs gamer, componentes e periféricos originais. Monta o teu setup e pede uma cotação à Xerecrazy." },
+      { name: "author", content: "Xerecrazy Gaming Store" },
+      { property: "og:title", content: "Xerecrazy Gaming Store · O próximo nível é teu" },
+      { property: "og:description", content: "Gaming solutions em Maputo e Matola. PC builder 3D, componentes e procurement da África do Sul." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/xerecrazy-xgs.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -105,24 +67,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-declare module "@tanstack/react-router" {
-  interface StaticDataRouteOption {
-    importedDocument?: {
-      html?: import("react").HTMLAttributes<HTMLHtmlElement> & Record<`data-${string}`, string>;
-      body?: import("react").HTMLAttributes<HTMLBodyElement> & Record<`data-${string}`, string>;
-    };
-  }
-}
-
 function RootShell({ children }: { children: ReactNode }) {
-  const importedDocument = useImportedMatches({ select: matches => matches.at(-1)?.staticData.importedDocument });
   return (
-    <html lang="en" {...importedDocument?.html}>
-      <head>
-        <style href="site-import-inline" precedence="imported-inline">{"@layer imported-inline;"}</style>
-        <HeadContent />
-      </head>
-      <body {...importedDocument?.body}>
+    <html lang="pt-MZ">
+      <head><HeadContent /></head>
+      <body>
         {children}
         <Scripts />
       </body>
@@ -132,11 +81,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <BrandExperience><Outlet /></BrandExperience>
     </QueryClientProvider>
   );
 }
