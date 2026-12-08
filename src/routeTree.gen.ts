@@ -10,7 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DealsRouteImport } from './routes/deals'
 import { Route as LojaRouteImport } from './routes/loja'
+import { Route as MarcasRouteImport } from './routes/marcas'
+import { Route as MonteOSeuPcRouteImport } from './routes/monte-o-seu-pc'
 import { Route as DComponentesRouteImport } from './routes/d_.componentes'
 import { Route as DPcsGamingRouteImport } from './routes/d_.pcs-gaming'
 import { Route as DPerifericosRouteImport } from './routes/d_.perifericos'
@@ -20,9 +23,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DealsRoute = DealsRouteImport.update({
+  id: '/deals',
+  path: '/deals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LojaRoute = LojaRouteImport.update({
   id: '/loja',
   path: '/loja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarcasRoute = MarcasRouteImport.update({
+  id: '/marcas',
+  path: '/marcas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MonteOSeuPcRoute = MonteOSeuPcRouteImport.update({
+  id: '/monte-o-seu-pc',
+  path: '/monte-o-seu-pc',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DComponentesRoute = DComponentesRouteImport.update({
@@ -43,14 +61,20 @@ const DPerifericosRoute = DPerifericosRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/deals': typeof DealsRoute
   '/loja': typeof LojaRoute
+  '/marcas': typeof MarcasRoute
+  '/monte-o-seu-pc': typeof MonteOSeuPcRoute
   '/d/componentes': typeof DComponentesRoute
   '/d/pcs-gaming': typeof DPcsGamingRoute
   '/d/perifericos': typeof DPerifericosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/deals': typeof DealsRoute
   '/loja': typeof LojaRoute
+  '/marcas': typeof MarcasRoute
+  '/monte-o-seu-pc': typeof MonteOSeuPcRoute
   '/d/componentes': typeof DComponentesRoute
   '/d/pcs-gaming': typeof DPcsGamingRoute
   '/d/perifericos': typeof DPerifericosRoute
@@ -58,7 +82,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/deals': typeof DealsRoute
   '/loja': typeof LojaRoute
+  '/marcas': typeof MarcasRoute
+  '/monte-o-seu-pc': typeof MonteOSeuPcRoute
   '/d_/componentes': typeof DComponentesRoute
   '/d_/pcs-gaming': typeof DPcsGamingRoute
   '/d_/perifericos': typeof DPerifericosRoute
@@ -66,13 +93,31 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/loja' | '/d/componentes' | '/d/pcs-gaming' | '/d/perifericos'
+    | '/'
+    | '/deals'
+    | '/loja'
+    | '/marcas'
+    | '/monte-o-seu-pc'
+    | '/d/componentes'
+    | '/d/pcs-gaming'
+    | '/d/perifericos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/loja' | '/d/componentes' | '/d/pcs-gaming' | '/d/perifericos'
+  to:
+    | '/'
+    | '/deals'
+    | '/loja'
+    | '/marcas'
+    | '/monte-o-seu-pc'
+    | '/d/componentes'
+    | '/d/pcs-gaming'
+    | '/d/perifericos'
   id:
     | '__root__'
     | '/'
+    | '/deals'
     | '/loja'
+    | '/marcas'
+    | '/monte-o-seu-pc'
     | '/d_/componentes'
     | '/d_/pcs-gaming'
     | '/d_/perifericos'
@@ -80,7 +125,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DealsRoute: typeof DealsRoute
   LojaRoute: typeof LojaRoute
+  MarcasRoute: typeof MarcasRoute
+  MonteOSeuPcRoute: typeof MonteOSeuPcRoute
   DComponentesRoute: typeof DComponentesRoute
   DPcsGamingRoute: typeof DPcsGamingRoute
   DPerifericosRoute: typeof DPerifericosRoute
@@ -95,11 +143,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/deals': {
+      id: '/deals'
+      path: '/deals'
+      fullPath: '/deals'
+      preLoaderRoute: typeof DealsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/loja': {
       id: '/loja'
       path: '/loja'
       fullPath: '/loja'
       preLoaderRoute: typeof LojaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marcas': {
+      id: '/marcas'
+      path: '/marcas'
+      fullPath: '/marcas'
+      preLoaderRoute: typeof MarcasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/monte-o-seu-pc': {
+      id: '/monte-o-seu-pc'
+      path: '/monte-o-seu-pc'
+      fullPath: '/monte-o-seu-pc'
+      preLoaderRoute: typeof MonteOSeuPcRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/d_/componentes': {
@@ -128,7 +197,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DealsRoute: DealsRoute,
   LojaRoute: LojaRoute,
+  MarcasRoute: MarcasRoute,
+  MonteOSeuPcRoute: MonteOSeuPcRoute,
   DComponentesRoute: DComponentesRoute,
   DPcsGamingRoute: DPcsGamingRoute,
   DPerifericosRoute: DPerifericosRoute,

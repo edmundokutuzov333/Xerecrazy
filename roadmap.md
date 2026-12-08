@@ -1,5 +1,6 @@
-# Website import
-- [x] Import home, shop, gaming PCs, components, and peripherals.
-- [x] Compare desktop and phone layouts.
-- [x] Repair missing phone menu, search popup, and empty cart popup.
-- [x] Verify repaired controls and current page status; record remaining import limitations.
+# Store restoration
+- [ ] Import and restore PC builder end to end, including desktop and touch controls.
+- [ ] Import and verify brands and promotions pages.
+- [ ] Restore homepage carousel controls, touch gestures, and keyboard navigation.
+- [ ] Implement complete product detail pages and cart actions (blocked: user will provide existing Shopify store later).
+- [ ] Verify requested flows and document any unavailable source features.
