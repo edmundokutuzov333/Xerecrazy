@@ -10,33 +10,80 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LojaRouteImport } from './routes/loja'
+import { Route as DComponentesRouteImport } from './routes/d_.componentes'
+import { Route as DPcsGamingRouteImport } from './routes/d_.pcs-gaming'
+import { Route as DPerifericosRouteImport } from './routes/d_.perifericos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LojaRoute = LojaRouteImport.update({
+  id: '/loja',
+  path: '/loja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DComponentesRoute = DComponentesRouteImport.update({
+  id: '/d_/componentes',
+  path: '/d/componentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DPcsGamingRoute = DPcsGamingRouteImport.update({
+  id: '/d_/pcs-gaming',
+  path: '/d/pcs-gaming',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DPerifericosRoute = DPerifericosRouteImport.update({
+  id: '/d_/perifericos',
+  path: '/d/perifericos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/loja': typeof LojaRoute
+  '/d/componentes': typeof DComponentesRoute
+  '/d/pcs-gaming': typeof DPcsGamingRoute
+  '/d/perifericos': typeof DPerifericosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/loja': typeof LojaRoute
+  '/d/componentes': typeof DComponentesRoute
+  '/d/pcs-gaming': typeof DPcsGamingRoute
+  '/d/perifericos': typeof DPerifericosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/loja': typeof LojaRoute
+  '/d_/componentes': typeof DComponentesRoute
+  '/d_/pcs-gaming': typeof DPcsGamingRoute
+  '/d_/perifericos': typeof DPerifericosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/loja' | '/d/componentes' | '/d/pcs-gaming' | '/d/perifericos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/loja' | '/d/componentes' | '/d/pcs-gaming' | '/d/perifericos'
+  id:
+    | '__root__'
+    | '/'
+    | '/loja'
+    | '/d_/componentes'
+    | '/d_/pcs-gaming'
+    | '/d_/perifericos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LojaRoute: typeof LojaRoute
+  DComponentesRoute: typeof DComponentesRoute
+  DPcsGamingRoute: typeof DPcsGamingRoute
+  DPerifericosRoute: typeof DPerifericosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +95,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/loja': {
+      id: '/loja'
+      path: '/loja'
+      fullPath: '/loja'
+      preLoaderRoute: typeof LojaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/d_/componentes': {
+      id: '/d_/componentes'
+      path: '/d/componentes'
+      fullPath: '/d/componentes'
+      preLoaderRoute: typeof DComponentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/d_/pcs-gaming': {
+      id: '/d_/pcs-gaming'
+      path: '/d/pcs-gaming'
+      fullPath: '/d/pcs-gaming'
+      preLoaderRoute: typeof DPcsGamingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/d_/perifericos': {
+      id: '/d_/perifericos'
+      path: '/d/perifericos'
+      fullPath: '/d/perifericos'
+      preLoaderRoute: typeof DPerifericosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LojaRoute: LojaRoute,
+  DComponentesRoute: DComponentesRoute,
+  DPcsGamingRoute: DPcsGamingRoute,
+  DPerifericosRoute: DPerifericosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
