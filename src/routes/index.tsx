@@ -7,7 +7,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/index.css?raw";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{"title": "OG STORE · Gaming gear em Maputo"}, {"name": "description", "content": "Equipamento gaming em Maputo: PCs, componentes e periféricos."}, {"property": "og:title", "content": "OG STORE · Gaming gear em Maputo"}, {"property": "og:description", "content": "Equipamento gaming em Maputo: PCs, componentes e periféricos."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
+  head: () => ({ meta: [{"title": "XERECRAZY · Gaming gear em Maputo"}, {"name": "description", "content": "Equipamento gaming em Maputo: PCs, componentes e periféricos."}, {"property": "og:title", "content": "XERECRAZY · Gaming gear em Maputo"}, {"property": "og:description", "content": "Equipamento gaming em Maputo: PCs, componentes e periféricos."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   staticData: { importedDocument: { html: { "className": "lenis", "lang": "pt" }, body: { "data-site-import-responsive-incomplete": "class-range-budget" } } },
   component: Index,
 });
@@ -45,8 +45,8 @@ function Index() {
                     <blockquote className="text-[16px] leading-normal m-0">Gostei muito do serviço e dos produtos!</blockquote>
                     <figcaption className="text-[13px] mt-auto">Cliente verificado · novembro de 2023</figcaption>
                   </figure>
-                  <a className="review review-ask items-start flex flex-col gap-[10px] justify-center m-0 p-[22px]" href="https://wa.me/258879366463?text=Ol%C3%A1%20OG%20STORE!%20Quero%20deixar%20a%20minha%20avalia%C3%A7%C3%A3o%3A%20" rel="noreferrer" target="_blank">
-                    <strong>Comprou na OG?</strong>
+                  <a className="review review-ask items-start flex flex-col gap-[10px] justify-center m-0 p-[22px]" href="https://wa.me/258879151736?text=Ol%C3%A1%20Xerecrazy!%20Quero%20deixar%20a%20minha%20avalia%C3%A7%C3%A3o%3A%20" rel="noreferrer" target="_blank">
+                    <strong>Comprou na Xerecrazy?</strong>
                     <span>Conte como foi. A sua avaliação aparece aqui.</span>
                     <span className={"btn btn-lime items-center font-[family-name:var(--display)] text-[15px] font-semibold gap-[8px] justify-center tracking-[-0.01em] mt-[6px] min-h-[50px] whitespace-nowrap [transition:transform_0.2s,box-shadow_0.3s,background_0.2s,border-color_0.2s] [&:disabled]:cursor-not-allowed [&:disabled]:opacity-40"}>Deixar avaliação</span>
                   </a>
@@ -99,8 +99,8 @@ function ImportedHeader() {
             <path d="M4 7h16M4 12h16M4 17h10" />
           </svg>
         </button>
-        <a className="logo-circle" aria-label="OG STORE, início" href="/">
-          <img className="logo" alt="OG STORE" width="320" height="286" src="/site-assets/893db211e07d6564.webp" />
+        <a className="logo-circle" aria-label="XERECRAZY, início" href="/">
+          <img className="logo" alt="XERECRAZY" width="320" height="286" src="/brand/xerecrazy-mark.svg" />
         </a>
         <nav className="nav-pills only-desk">
           <a className="nav-link" href="/loja">Loja</a>
@@ -135,7 +135,7 @@ function ImportedHeader() {
       </div>
     </header>
       {panel === "menu" && <div className="veil" onClick={closePanel}><aside className="sheet left" role="dialog" aria-modal="true" aria-label="Menu" ref={node => { panelRef.current = node; }} tabIndex={-1} onClick={e => e.stopPropagation()}>
-        <div className="sheet-head"><img className="logo sheet-logo" alt="OG STORE" src="/site-assets/893db211e07d6564.webp" width="320" height="286" /><button className="circle" aria-label="Fechar menu" onClick={closePanel}>×</button></div>
+        <div className="sheet-head"><img className="logo sheet-logo" alt="XERECRAZY" src="/brand/xerecrazy-mark.svg" width="320" height="286" /><button className="circle" aria-label="Fechar menu" onClick={closePanel}>×</button></div>
         <ul className="sheet-links"><li><a href="/loja">Loja</a></li><li><a href="/d/pcs-gaming">PCs Gaming</a></li><li><a href="/d/componentes">Componentes</a></li><li><a href="/d/perifericos">Periféricos</a></li><li><a href="/monte-o-seu-pc">Monte o seu PC</a></li><li><a href="/marcas">Marcas</a></li><li><a href="/deals">Promoções</a></li><li><a href="/d/laptops">Laptops</a></li><li><a href="/d/kits-upgrade">Kits de upgrade</a></li><li><a href="/d/monitores">Monitores</a></li><li><a href="/d/cadeiras">Cadeiras</a></li><li><a href="/d/acessorios">Acessórios</a></li><li><a href="/d/ups">UPS para PC</a></li><li><a href="/contactos">Contactos</a></li></ul>
       </aside></div>}
       {panel === "search" && <div className="veil top" onClick={closePanel}><div className="palette" role="dialog" aria-modal="true" aria-label="Pesquisa" ref={node => { panelRef.current = node; }} tabIndex={-1} onClick={e => e.stopPropagation()}>
@@ -180,7 +180,7 @@ function ImportedSectionRatoMarvoM803W() {
       }} className="stage isolate overflow-hidden touch-pan-y [@media(width_<=_640px)]:aspect-[4/3] [@media(width_<=_640px)]:mt-[84px] [@media(width_<=_640px)]:mr-[12px] [@media(width_<=_640px)]:mb-0 [@media(width_<=_640px)]:ml-[12px]">
       <div className="stage-frame pointer-events-none absolute z-2 [@media(width_<=_640px)]:hidden" aria-hidden="true" />
       <div className="stage-glow inset-0 pointer-events-none absolute -z-1" aria-hidden="true" />
-      <div className="side-label items-center text-[11px] font-bold gap-[16px] left-[clamp(28px,3.5vw,54px)] tracking-[0.32em] absolute top-1/2 whitespace-nowrap" aria-hidden="true"><span className="h-px w-[40px]" />OG STORE · MAPUTO<span className="h-px w-[40px]" /></div>
+      <div className="side-label items-center text-[11px] font-bold gap-[16px] left-[clamp(28px,3.5vw,54px)] tracking-[0.32em] absolute top-1/2 whitespace-nowrap" aria-hidden="true"><span className="h-px w-[40px]" />XERECRAZY · MATOLA ⇄ JOBURG<span className="h-px w-[40px]" /></div>
       <div className="stage-word font-[family-name:var(--display)] font-bold left-0 tracking-[-0.06em] leading-[0.8] pointer-events-none absolute right-0 text-center uppercase whitespace-nowrap -z-1 [@media(width_<=_640px)]:hidden [opacity:1]" style={{ transform: "none" }} aria-hidden="true">{slide.word}</div>
       <div className="carousel-viewport" ref={viewport}><div className="carousel-track">{carouselSlides.map((item, position) => <div className="carousel-slide" key={item.label} role="group" aria-roledescription="slide" aria-label={`${position + 1} de ${carouselSlides.length}: ${item.label}`} aria-hidden={position !== selected} inert={position !== selected}>
       <div className={"stage-in items-center [&]:grid h-full my-0 mx-auto max-w-[1400px] [@media(width_<=_1100px)]:text-left [@media(width_<=_640px)]:items-center"}>
@@ -1055,7 +1055,7 @@ function ImportedSection() {
           </span>
           <span>
             <strong className="block font-[family-name:var(--display)] font-semibold">Levantamento</strong>
-            <small>Levantamento na loja — Av. 24 de Julho Nr 1550, Centro Comercial Interfranca, Maputo</small>
+            <small>Levantamento na loja — Rua Samuel Magaia, Matola · Entregas em todo Moçambique</small>
           </span>
         </div>
         <div className="fact items-start flex gap-[14px] p-[22px]">
@@ -1078,7 +1078,7 @@ function ImportedSection() {
           </span>
           <span>
             <strong className="block font-[family-name:var(--display)] font-semibold">Fale connosco</strong>
-            <small>+258 87 936 6463</small>
+            <small>+258 87 915 1736</small>
           </span>
         </div>
       </section>
@@ -1091,9 +1091,9 @@ function ImportedFooter() {
     <footer className="footer mt-[20px] overflow-hidden">
       <div className={"footer-in [&]:grid gap-[40px] my-0 mx-auto max-w-(--max) pt-[56px] pr-(--gutter) pb-[30px] pl-(--gutter)"}>
         <div className="footer-brand">
-          <img className="logo h-auto w-[110px]" alt="OG STORE" width="320" height="286" src="/site-assets/893db211e07d6564.webp" />
+          <img className="logo h-auto w-[110px]" alt="XERECRAZY" width="320" height="286" src="/brand/xerecrazy-mark.svg" />
           <p className="mt-[14px] mr-0 mb-[20px] ml-0 max-w-[300px]">Equipamento gaming em Maputo. PCs, componentes e periféricos.</p>
-          <a className={"btn btn-lime btn-sm items-center font-[family-name:var(--display)] text-[14px] font-semibold gap-[8px] justify-center tracking-[-0.01em] min-h-[40px] whitespace-nowrap [transition:transform_0.2s,box-shadow_0.3s,background_0.2s,border-color_0.2s] [&:disabled]:cursor-not-allowed [&:disabled]:opacity-40"} href="https://wa.me/258879366463?text=" rel="noreferrer" target="_blank">Falar no WhatsApp</a>
+          <a className={"btn btn-lime btn-sm items-center font-[family-name:var(--display)] text-[14px] font-semibold gap-[8px] justify-center tracking-[-0.01em] min-h-[40px] whitespace-nowrap [transition:transform_0.2s,box-shadow_0.3s,background_0.2s,border-color_0.2s] [&:disabled]:cursor-not-allowed [&:disabled]:opacity-40"} href="https://wa.me/258879151736?text=" rel="noreferrer" target="_blank">Falar no WhatsApp</a>
         </div>
         <div className={"footer-cols [&]:grid gap-[24px]"}>
           <div className="flex flex-col text-[14px] gap-[8px]">
@@ -1109,7 +1109,7 @@ function ImportedFooter() {
             <a href="/d/ups">UPS para PC</a>
           </div>
           <div className="flex flex-col text-[14px] gap-[8px]">
-            <h3 className="font-[family-name:var(--display)] text-[14px] font-semibold tracking-[-0.03em]">OG</h3>
+            <h3 className="font-[family-name:var(--display)] text-[14px] font-semibold tracking-[-0.03em]">Xerecrazy</h3>
             <a href="/monte-o-seu-pc">Monte o seu PC</a>
             <a href="/deals">Promoções</a>
             <a href="/marcas">Marcas</a>
@@ -1117,14 +1117,14 @@ function ImportedFooter() {
           </div>
           <div className="flex flex-col text-[14px] gap-[8px]">
             <h3 className="font-[family-name:var(--display)] text-[14px] font-semibold tracking-[-0.03em]">Contacto</h3>
-            <span>Av. 24 de Julho Nr 1550, Centro Comercial Interfranca, Maputo</span>
-            <a href="tel:+258879366463">+258 87 936 6463</a>
-            <a href="mailto:og.store.mz@gmail.com">og.store.mz@gmail.com</a>
+            <span>Rua Samuel Magaia, Matola · Entregas em todo Moçambique</span>
+            <a href="tel:+258879151736">+258 87 915 1736</a>
+            <a href="mailto:xerecrazy.gaming.store@gmail.com">xerecrazy.gaming.store@gmail.com</a>
           </div>
         </div>
       </div>
-      <div className="footer-word font-[family-name:var(--display)] text-[clamp(90px,21vw,320px)] font-bold tracking-[-0.04em] leading-[0.8] mt-[10px] text-center select-none" aria-hidden="true">OG STORE</div>
-      <p className="footer-legal text-[12.5px] my-0 mx-auto max-w-(--max) pt-[18px] pr-(--gutter) pb-[30px] pl-(--gutter) text-center">© 2026 OG STORE · Maputo · Loja feita com Nexsory</p>
+      <div className="footer-word font-[family-name:var(--display)] text-[clamp(90px,21vw,320px)] font-bold tracking-[-0.04em] leading-[0.8] mt-[10px] text-center select-none" aria-hidden="true">XERECRAZY</div>
+      <p className="footer-legal text-[12.5px] my-0 mx-auto max-w-(--max) pt-[18px] pr-(--gutter) pb-[30px] pl-(--gutter) text-center">© 2026 XERECRAZY · Maputo · Engenharia Xerecrazy</p>
     </footer>
   );
 }

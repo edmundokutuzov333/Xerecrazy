@@ -15,6 +15,6 @@ describe('Captured PC configuration', () => {
     const message = buildMessage(['Processador', 'Motherboard'], [cpu, 'auto']);
     expect(message).toContain('AMD Ryzen 5 5500 6-Core AM4 Processor');
     expect(message).toContain('12 600 MT');
-    expect(message).toContain('Motherboard: a OG escolhe');
+    expect(message).toContain('Motherboard: a Xerecrazy escolhe');
   });
 });

@@ -161,12 +161,12 @@
    (bg-site-import-primary, text-site-import-foreground, …); edit the
    --site-import-* variables to restyle the clone. Unprefixed roles theme new UI. */
 :root {
-  --background: oklch(0.14574 0.00428 285.86);
-  --site-import-background: oklch(0.14574 0.00428 285.86);
+  --background: oklch(0.15 0.02 25);
+  --site-import-background: oklch(0.15 0.02 25);
   --foreground: oklch(0.96304 0.0053 106.5);
   --site-import-foreground: oklch(0.96304 0.0053 106.5);
-  --primary: oklch(0.93751 0.21121 121.8);
-  --site-import-primary: oklch(0.93751 0.21121 121.8);
+  --primary: oklch(0.63 0.25 30);
+  --site-import-primary: oklch(0.63 0.25 30);
   --primary-foreground: oklch(0.145 0 0);
   --site-import-primary-foreground: oklch(0.145 0 0);
   --accent: oklch(0.47901 0.11241 59.93);
@@ -217,7 +217,7 @@
 
 /* Roles for the reconstructed PC preview. */
 :root {
-  --pc-accent: oklch(0.93751 0.21121 121.8);
+  --pc-accent: oklch(0.63 0.25 30);
   --pc-metal: oklch(0.35 0.008 280);
   --pc-ink: oklch(0.16 0.005 280);
   --pc-light: oklch(0.97 0.003 105);
