@@ -6,6 +6,6 @@ export const formatMT = (price: number) => `${new Intl.NumberFormat('pt-MZ', { m
 export function buildMessage(names: string[], choices: BuilderChoice[]) {
   return ['Monte o seu PC', ...names.flatMap((name, index) => {
     const choice = choices[index];
-    return choice ? [`• ${name}: ${choice === 'auto' ? 'a OG escolhe' : `${choice.title} — ${formatMT(choice.price)}`}`] : [];
+    return choice ? [`• ${name}: ${choice === 'auto' ? 'a Xerecrazy escolhe' : `${choice.title} — ${formatMT(choice.price)}`}`] : [];
   }), `Total das peças com preço: ${formatMT(buildTotal(choices))}`, 'Pode confirmar a compatibilidade e o preço final?'].join('\n');
 }

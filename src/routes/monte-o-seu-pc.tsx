@@ -6,7 +6,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/monte-o-seu-pc.css?raw";
 
 export const Route = createFileRoute("/monte-o-seu-pc")({
-  head: () => ({ meta: [{"title": "Monte o seu PC · OG STORE"}, {"name": "description", "content": "Configure o seu PC, escolha componentes e peça a confirmação do orçamento à OG STORE."}, {"property": "og:title", "content": "Monte o seu PC · OG STORE"}, {"property": "og:description", "content": "Configure o seu PC, escolha componentes e peça a confirmação do orçamento à OG STORE."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
+  head: () => ({ meta: [{"title": "Monte o seu PC · XERECRAZY"}, {"name": "description", "content": "Configure o seu PC, escolha componentes e peça a confirmação do orçamento à XERECRAZY."}, {"property": "og:title", "content": "Monte o seu PC · XERECRAZY"}, {"property": "og:description", "content": "Configure o seu PC, escolha componentes e peça a confirmação do orçamento à XERECRAZY."}, {"property": "og:type", "content": "website"}, {"name": "twitter:card", "content": "summary_large_image"}] }),
   staticData: { importedDocument: { html: { "className": "lenis", "lang": "pt" }, body: {  } } },
   component: Index,
 });
@@ -91,8 +91,8 @@ function ImportedHeader() {
             <path d="M4 7h16M4 12h16M4 17h10" />
           </svg>
         </button>
-        <a className="logo-circle" aria-label="OG STORE, início" href="/">
-          <img className="logo" alt="OG STORE" width="320" height="286" src="/site-assets/893db211e07d6564.webp" />
+        <a className="logo-circle" aria-label="XERECRAZY, início" href="/">
+          <img className="logo" alt="XERECRAZY" width="320" height="286" src="/brand/xerecrazy-mark.svg" />
         </a>
         <nav className="nav-pills only-desk">
           <a className="nav-link" href="/loja">Loja</a>
@@ -127,7 +127,7 @@ function ImportedHeader() {
       </div>
     </header>
       {panel === "menu" && <div className="veil" onClick={closePanel}><aside className="sheet left" role="dialog" aria-modal="true" aria-label="Menu" ref={node => { panelRef.current = node; }} tabIndex={-1} onClick={e => e.stopPropagation()}>
-        <div className="sheet-head"><img className="logo sheet-logo" alt="OG STORE" src="/site-assets/893db211e07d6564.webp" width="320" height="286" /><button className="circle" aria-label="Fechar menu" onClick={closePanel}>×</button></div>
+        <div className="sheet-head"><img className="logo sheet-logo" alt="XERECRAZY" src="/brand/xerecrazy-mark.svg" width="320" height="286" /><button className="circle" aria-label="Fechar menu" onClick={closePanel}>×</button></div>
         <ul className="sheet-links"><li><a href="/loja">Loja</a></li><li><a href="/d/pcs-gaming">PCs Gaming</a></li><li><a href="/d/componentes">Componentes</a></li><li><a href="/d/perifericos">Periféricos</a></li><li><a href="/monte-o-seu-pc">Monte o seu PC</a></li><li><a href="/marcas">Marcas</a></li><li><a href="/deals">Promoções</a></li><li><a href="/d/laptops">Laptops</a></li><li><a href="/d/kits-upgrade">Kits de upgrade</a></li><li><a href="/d/monitores">Monitores</a></li><li><a href="/d/cadeiras">Cadeiras</a></li><li><a href="/d/acessorios">Acessórios</a></li><li><a href="/d/ups">UPS para PC</a></li><li><a href="/contactos">Contactos</a></li></ul>
       </aside></div>}
       {panel === "search" && <div className="veil top" onClick={closePanel}><div className="palette" role="dialog" aria-modal="true" aria-label="Pesquisa" ref={node => { panelRef.current = node; }} tabIndex={-1} onClick={e => e.stopPropagation()}>
@@ -145,7 +145,7 @@ function ImportedAside({ choices, step, go, clear }: { choices: BuilderChoice[];
   const [open, setOpen] = useState(true);
   const total = buildTotal(choices);
   const count = buildCount(choices);
-  const whatsapp = `https://wa.me/258879366463?text=${encodeURIComponent(buildMessage(builderSteps.map(item => item.name), choices))}`;
+  const whatsapp = `https://wa.me/258879151736?text=${encodeURIComponent(buildMessage(builderSteps.map(item => item.name), choices))}`;
   return (
     <aside className="rig grid gap-[14px] top-[100px]">
       <div className="scene overflow-hidden relative"><PcScene choices={choices} /><span className="scene-hint">Arraste para rodar</span></div>
@@ -153,7 +153,7 @@ function ImportedAside({ choices, step, go, clear }: { choices: BuilderChoice[];
       <div className="rig-head"><button className="rig-toggle" aria-expanded={open} onClick={() => setOpen(value => !value)}>As suas peças <span>{count}/8</span><svg className={open ? 'up' : ''} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6" /></svg></button>{choices.some(Boolean) && <button className="text-link" onClick={clear}>Limpar tudo</button>}</div>
       <ul className={open ? 'rig-list open' : 'rig-list'}>{builderSteps.map((item, index) => {
         const choice = choices[index];
-        return <li key={item.name} className={step === index ? 'cur' : ''}><button onClick={() => go(index)}><span className={choice ? 'rig-dot done' : 'rig-dot'}>{choice ? '✓' : ''}</span><span className="rig-name"><small>{item.name}</small>{choice === 'auto' ? 'A OG escolhe' : choice?.title ?? '—'}</span><em>{choice && choice !== 'auto' ? formatMT(choice.price) : ''}</em></button></li>;
+        return <li key={item.name} className={step === index ? 'cur' : ''}><button onClick={() => go(index)}><span className={choice ? 'rig-dot done' : 'rig-dot'}>{choice ? '✓' : ''}</span><span className="rig-name"><small>{item.name}</small>{choice === 'auto' ? 'A Xerecrazy escolhe' : choice?.title ?? '—'}</span><em>{choice && choice !== 'auto' ? formatMT(choice.price) : ''}</em></button></li>;
       })}</ul>
       <div className="rig-total"><span>Total das peças com preço</span><strong aria-live="polite">{formatMT(total)}</strong></div>
       <div className="rig-actions"><button className="btn btn-lime btn-block" disabled title="Aguardando a conexão da loja">Encomendar <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button><a className="btn btn-ghost btn-block" href={whatsapp} rel="noreferrer" target="_blank">Orçamento no WhatsApp</a></div>
@@ -196,7 +196,7 @@ function ImportedSectionProcessador({ choices, step, go, choose }: { choices: Bu
         const parts = current.parts.filter(part => part.inStock === inStock);
         return parts.length ? <div className="grid gap-[12px]" key={String(inStock)}><p className="pick-group">{inStock ? 'Em stock na loja' : <>Por encomenda<span> · chega em 7 a 11 dias</span></>}</p><div className="parts-grid grid">{parts.map(part => <button className={selected && selected !== 'auto' && selected.id === part.id ? 'part-card on' : 'part-card'} key={part.id} aria-pressed={Boolean(selected && selected !== 'auto' && selected.id === part.id)} onClick={() => choose(selected && selected !== 'auto' && selected.id === part.id ? null : part)}><span className="part-check">{selected && selected !== 'auto' && selected.id === part.id ? '✓' : ''}</span><span className="part-img">{part.image && <img src={part.image} alt="" loading="lazy" />}</span><strong>{part.title}</strong><small className={inStock ? 'stock-ok' : 'stock-supplier'}>{part.availability}</small><span className="part-price">{formatMT(part.price)}</span></button>)}</div></div> : null;
       })}
-      <div className="pick-actions"><button className={selected === 'auto' ? 'btn btn-lime' : 'btn btn-ghost'} aria-pressed={selected === 'auto'} onClick={() => choose('auto')}>A OG escolhe por mim</button>{selected && <button className="btn btn-ghost" onClick={() => choose(null)}>Limpar</button>}<button className="btn btn-ghost next-btn" disabled={step === 8} onClick={() => go(step + 1)}>Próximo passo →</button></div>
+      <div className="pick-actions"><button className={selected === 'auto' ? 'btn btn-lime' : 'btn btn-ghost'} aria-pressed={selected === 'auto'} onClick={() => choose('auto')}>A Xerecrazy escolhe por mim</button>{selected && <button className="btn btn-ghost" onClick={() => choose(null)}>Limpar</button>}<button className="btn btn-ghost next-btn" disabled={step === 8} onClick={() => go(step + 1)}>Próximo passo →</button></div>
       <p className="muted small">Prefere um PC já montado? <a href="/d/pcs-gaming">Ver PCs Gaming</a></p>
     </div>
   </section>;
@@ -207,9 +207,9 @@ function ImportedFooter() {
     <footer className="footer mt-[20px] overflow-hidden">
       <div className={"footer-in [&]:grid gap-[40px] my-0 mx-auto max-w-(--max) pt-[56px] pr-(--gutter) pb-[30px] pl-(--gutter)"}>
         <div className="footer-brand">
-          <img className="logo h-auto w-[110px]" alt="OG STORE" width="320" height="286" src="/site-assets/893db211e07d6564.webp" />
+          <img className="logo h-auto w-[110px]" alt="XERECRAZY" width="320" height="286" src="/brand/xerecrazy-mark.svg" />
           <p className="mt-[14px] mr-0 mb-[20px] ml-0 max-w-[300px]">Equipamento gaming em Maputo. PCs, componentes e periféricos.</p>
-          <a className={"btn btn-lime btn-sm items-center gap-[8px] justify-center tracking-[-0.01em] min-h-[40px] relative whitespace-nowrap [transition:transform_0.2s,box-shadow_0.3s,background_0.2s,border-color_0.2s] [&:disabled]:opacity-40"} href="https://wa.me/258879366463?text=" rel="noreferrer" target="_blank">Falar no WhatsApp</a>
+          <a className={"btn btn-lime btn-sm items-center gap-[8px] justify-center tracking-[-0.01em] min-h-[40px] relative whitespace-nowrap [transition:transform_0.2s,box-shadow_0.3s,background_0.2s,border-color_0.2s] [&:disabled]:opacity-40"} href="https://wa.me/258879151736?text=" rel="noreferrer" target="_blank">Falar no WhatsApp</a>
         </div>
         <div className={"footer-cols [&]:grid gap-[24px]"}>
           <div className="flex flex-col text-[14px] gap-[8px]">
@@ -225,7 +225,7 @@ function ImportedFooter() {
             <a href="/d/ups">UPS para PC</a>
           </div>
           <div className="flex flex-col text-[14px] gap-[8px]">
-            <h3 className="font-[family-name:var(--display)] text-[14px] font-semibold tracking-[-0.03em] leading-[1.04] m-0 mb-[4px]!">OG</h3>
+            <h3 className="font-[family-name:var(--display)] text-[14px] font-semibold tracking-[-0.03em] leading-[1.04] m-0 mb-[4px]!">Xerecrazy</h3>
             <a href="#">Monte o seu PC</a>
             <a href="/deals">Promoções</a>
             <a href="/marcas">Marcas</a>
@@ -233,14 +233,14 @@ function ImportedFooter() {
           </div>
           <div className="flex flex-col text-[14px] gap-[8px]">
             <h3 className="font-[family-name:var(--display)] text-[14px] font-semibold tracking-[-0.03em] leading-[1.04] m-0 mb-[4px]!">Contacto</h3>
-            <span>Av. 24 de Julho Nr 1550, Centro Comercial Interfranca, Maputo</span>
-            <a href="tel:+258879366463">+258 87 936 6463</a>
-            <a href="mailto:og.store.mz@gmail.com">og.store.mz@gmail.com</a>
+            <span>Rua Samuel Magaia, Matola · Entregas em todo Moçambique</span>
+            <a href="tel:+258879151736">+258 87 915 1736</a>
+            <a href="mailto:xerecrazy.gaming.store@gmail.com">xerecrazy.gaming.store@gmail.com</a>
           </div>
         </div>
       </div>
-      <div className="footer-word font-[family-name:var(--display)] text-[clamp(90px,21vw,320px)] font-bold tracking-[-0.04em] leading-[0.8] mt-[10px] text-center select-none" aria-hidden="true">OG STORE</div>
-      <p className="footer-legal text-[12.5px] my-0 mx-auto max-w-(--max) pt-[18px] pr-(--gutter) pb-[30px] pl-(--gutter) text-center">© 2026 OG STORE · Maputo · Loja feita com Nexsory</p>
+      <div className="footer-word font-[family-name:var(--display)] text-[clamp(90px,21vw,320px)] font-bold tracking-[-0.04em] leading-[0.8] mt-[10px] text-center select-none" aria-hidden="true">XERECRAZY</div>
+      <p className="footer-legal text-[12.5px] my-0 mx-auto max-w-(--max) pt-[18px] pr-(--gutter) pb-[30px] pl-(--gutter) text-center">© 2026 XERECRAZY · Maputo · Engenharia Xerecrazy</p>
     </footer>
   );
 }

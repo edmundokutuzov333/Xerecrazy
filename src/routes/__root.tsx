@@ -82,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "OG STORE" },
+      { title: "XERECRAZY" },
       { name: "description", content: "Equipamento gaming em Maputo. PCs, componentes e periféricos." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "OG STORE" },
+      { property: "og:title", content: "XERECRAZY" },
       { property: "og:description", content: "Equipamento gaming em Maputo. PCs, componentes e periféricos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
