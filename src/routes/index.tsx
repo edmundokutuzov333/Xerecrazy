@@ -1,3 +1,4 @@
+import { HeroRig } from "@/components/hero-rig";
 import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
@@ -194,7 +195,7 @@ function ImportedSectionRatoMarvoM803W() {
           </div>
         </div>
         <div className="stage-product place-items-center relative [@media(width_<=_640px)]:min-h-0">
-          <img className="object-contain pointer-events-none [animation:6s_ease-in-out_0s_infinite_normal_none_running_float] [grid-area:1/1] [opacity:1]" style={{ filter: "blur(0px)", transform: "none" } as CSSProperties} alt={item.label} draggable="false" src={item.image ?? undefined} />
+          <HeroRig />
         </div>
       </div>
       </div>)}</div></div>

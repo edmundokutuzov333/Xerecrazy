@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-export function createPcScene(host: HTMLElement) {
+export function createPcScene(host: HTMLElement, options: { autoRotate?: boolean } = {}) {
   const token = (name: string) => {
     const canvas = document.createElement('canvas'); canvas.width = 1; canvas.height = 1;
     const ctx = canvas.getContext('2d');
@@ -17,6 +17,7 @@ export function createPcScene(host: HTMLElement) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setClearAlpha(0); host.appendChild(renderer.domElement);
   renderer.domElement.setAttribute('aria-label', 'PC 3D');
   const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.enablePan = false; controls.minDistance = 6; controls.maxDistance = 14; controls.target.set(0, .1, 0);
+  controls.autoRotate = Boolean(options.autoRotate); controls.autoRotateSpeed = 1.6;
   scene.add(new THREE.AmbientLight(light, 2));
   const key = new THREE.DirectionalLight(light, 5); key.position.set(4, 6, 5); scene.add(key);
   const glow = new THREE.PointLight(accent, 15, 10); glow.position.set(-1, -1.3, 1); scene.add(glow);
@@ -52,9 +53,9 @@ export function createPcScene(host: HTMLElement) {
   }
   const resize = () => { const width = host.clientWidth, height = host.clientHeight; if (!width || !height) return; camera.aspect = width / height; camera.updateProjectionMatrix(); renderer.setSize(width, height); };
   const observer = new ResizeObserver(resize); observer.observe(host); resize();
-  let frame = 0; const animate = () => { controls.update(); renderer.render(scene, camera); frame = requestAnimationFrame(animate); }; animate();
+  let frame = 0; const animate = () => { controls.update(); groups.forEach(g => { g.position.y += (0 - g.position.y) * .12; }); renderer.render(scene, camera); frame = requestAnimationFrame(animate); }; animate();
   return {
-    update: (selected: boolean[]) => { groups.forEach((group, index) => { group.visible = Boolean(selected[index]); }); host.dataset['parts'] = String(selected.filter(Boolean).length); },
+    update: (selected: boolean[]) => { groups.forEach((group, index) => { const on = Boolean(selected[index]); if (on && !group.visible) group.position.y = 2.6; group.visible = on; }); host.dataset['parts'] = String(selected.filter(Boolean).length); },
     reset: () => { camera.position.set(5.8, 3.2, 8.2); controls.target.set(0, .1, 0); controls.update(); },
     dispose: () => { cancelAnimationFrame(frame); observer.disconnect(); controls.dispose(); scene.traverse(object => { if (object instanceof THREE.Mesh || object instanceof THREE.LineSegments) object.geometry.dispose(); }); [body, dark, lit, outline, glass].forEach(m => m.dispose()); renderer.dispose(); renderer.domElement.remove(); },
   };
