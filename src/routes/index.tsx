@@ -1,3 +1,4 @@
+import { HeroRig } from "@/components/hero-rig";
 import type { CSSProperties } from "react";
 import { useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
@@ -180,6 +181,7 @@ function ImportedSectionRatoMarvoM803W() {
       }} className="stage isolate overflow-hidden touch-pan-y [@media(width_<=_640px)]:aspect-[4/3] [@media(width_<=_640px)]:mt-[84px] [@media(width_<=_640px)]:mr-[12px] [@media(width_<=_640px)]:mb-0 [@media(width_<=_640px)]:ml-[12px]">
       <div className="stage-frame pointer-events-none absolute z-2 [@media(width_<=_640px)]:hidden" aria-hidden="true" />
       <div className="stage-glow inset-0 pointer-events-none absolute -z-1" aria-hidden="true" />
+      <div className="stage-rig absolute z-1 right-[6%] top-[12%] bottom-[16%] w-[46%] [@media(width_<=_640px)]:inset-x-0 [@media(width_<=_640px)]:w-full [@media(width_<=_640px)]:top-[30%]"><HeroRig /></div>
       <div className="side-label items-center text-[11px] font-bold gap-[16px] left-[clamp(28px,3.5vw,54px)] tracking-[0.32em] absolute top-1/2 whitespace-nowrap" aria-hidden="true"><span className="h-px w-[40px]" />XERECRAZY · MATOLA ⇄ JOBURG<span className="h-px w-[40px]" /></div>
       <div className="stage-word font-[family-name:var(--display)] font-bold left-0 tracking-[-0.06em] leading-[0.8] pointer-events-none absolute right-0 text-center uppercase whitespace-nowrap -z-1 [@media(width_<=_640px)]:hidden [opacity:1]" style={{ transform: "none" }} aria-hidden="true">{slide.word}</div>
       <div className="carousel-viewport" ref={viewport}><div className="carousel-track">{carouselSlides.map((item, position) => <div className="carousel-slide" key={item.label} role="group" aria-roledescription="slide" aria-label={`${position + 1} de ${carouselSlides.length}: ${item.label}`} aria-hidden={position !== selected} inert={position !== selected}>
@@ -194,7 +196,7 @@ function ImportedSectionRatoMarvoM803W() {
           </div>
         </div>
         <div className="stage-product place-items-center relative [@media(width_<=_640px)]:min-h-0">
-          <img className="object-contain pointer-events-none [animation:6s_ease-in-out_0s_infinite_normal_none_running_float] [grid-area:1/1] [opacity:1]" style={{ filter: "blur(0px)", transform: "none" } as CSSProperties} alt={item.label} draggable="false" src={item.image ?? undefined} />
+          
         </div>
       </div>
       </div>)}</div></div>

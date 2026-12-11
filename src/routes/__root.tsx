@@ -11,6 +11,8 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { FlutedGlassBackground } from "@/components/fluted-glass-bg";
+import { SiteDock } from "@/components/site-dock";
 import appCss from "../styles.css?url";
 import refreshCss from "../styles/refresh.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -61,17 +63,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "XERECRAZY" },
-      { name: "description", content: "Equipamento gaming em Maputo. PCs, componentes e periféricos." },
-      { name: "author", content: "Lovable" },
+      { name: "description", content: "Xerecrazy Gaming Store: PCs gamer forjados à medida, componentes e procurement África do Sul → Moçambique." },
+      { name: "author", content: "Xerecrazy" },
       { property: "og:title", content: "XERECRAZY" },
-      { property: "og:description", content: "Equipamento gaming em Maputo. PCs, componentes e periféricos." },
+      { property: "og:description", content: "Xerecrazy Gaming Store: PCs gamer forjados à medida, componentes e procurement África do Sul → Moçambique." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "stylesheet", href: refreshCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -296,7 +301,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <FlutedGlassBackground />
       <Outlet />
+      <SiteDock />
     </QueryClientProvider>
   );
 }

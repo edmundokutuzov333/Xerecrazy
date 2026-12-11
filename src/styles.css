@@ -289,3 +289,31 @@
 .builder .pick-nav { flex: 0 0 auto; }
 .builder .pick-nav .circle { width: 46px; height: 46px; }
 @media (max-width: 640px) { .builder .pick-panel .parts-grid { grid-template-columns: minmax(0, 1fr); } .builder .rig-total strong { font-size: 25px; } }
+
+/* Xerecrazy brand layer: Bain-inspired ember palette over the fluted-glass shader. */
+:root {
+  --brand-ember: #E80800;
+  --brand-rust: #893C16;
+  --brand-gold: #E2B771;
+  --brand-rose: #DCA792;
+  --brand-night: #160B0B;
+  --glow-1: rgb(232 8 0 / 0.28);
+  --glow-2: rgb(226 183 113 / 0.24);
+  --glow-3: rgb(137 60 22 / 0.28);
+  --pc-accent: #ff3b1f;
+  --pc-metal: #3a2420;
+  --pc-ink: #160b0b;
+  --pc-light: #fbe9dc;
+}
+html, body { background: transparent !important; }
+body { padding-bottom: 96px; }
+body :where(.header, main, section, footer) { --bg: color-mix(in oklab, #120808 70%, transparent); }
+.stage { background: transparent !important; }
+.stage-product img { opacity: 0 !important; }
+.site-dock nav { box-shadow: 0 20px 60px -20px rgb(232 8 0 / .45), inset 0 1px 0 rgb(255 255 255 / .06); }
+@keyframes xc-rise { from { opacity: 0; transform: translateY(28px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  section { animation: xc-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+  .product-card, .part-card, [class*="card"] { transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; }
+  .product-card:hover, [class*="card"]:hover { transform: perspective(900px) rotateX(4deg) translateY(-6px); box-shadow: 0 30px 60px -30px rgb(232 8 0 / .6); }
+}
